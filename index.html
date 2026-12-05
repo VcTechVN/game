@@ -1,0 +1,254 @@
+<script>
+
+/* =========================
+   SCROLL ANIMATIONS
+========================= */
+
+const steps = document.querySelectorAll(".step");
+
+const stepObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, {
+    threshold: 0.2
+});
+
+steps.forEach(step => {
+    stepObserver.observe(step);
+});
+
+
+/* =========================
+   SHARED REVEAL ANIMATION
+========================= */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+
+
+/* =========================
+   DOWNLOAD BOTTOM SHEET
+========================= */
+
+function openDownload() {
+    document.getElementById("downloadOverlay").classList.add("active");
+    document.getElementById("downloadSheet").classList.add("active");
+}
+
+function closeDownload() {
+    document.getElementById("downloadOverlay").classList.remove("active");
+    document.getElementById("downloadSheet").classList.remove("active");
+}
+
+
+/* =========================
+   OPEN LINK IN NEW TAB
+========================= */
+
+function openNewTab(url) {
+    const newTab = window.open(url, "_blank");
+
+    if (newTab) {
+        newTab.opener = null;
+    }
+}
+
+
+/* IOS ARIS */
+
+function downloadIOS() {
+    openNewTab(
+        "https://www.mediafire.com/file/36hkdgqxyyb6v2/FF25+ARIS+PRIVATE.ipa/file?dkey=23pfswbyhau&r=1171"
+    );
+
+    closeDownload();
+}
+
+
+/* ANDROID ARIS - 404 PAGE IN NEW TAB */
+
+function openAndroid() {
+    const newTab = window.open("", "_blank");
+
+    if (!newTab) {
+        alert("Please allow pop-ups to open this page.");
+        return;
+    }
+
+    newTab.opener = null;
+
+    newTab.document.open();
+
+    newTab.document.write(`
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>404 - ARIS PRIVATE</title>
+
+            <style>
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+
+                body {
+                    background: #fff;
+                    color: #111;
+                    font-family: Arial, sans-serif;
+                    min-height: 100vh;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    text-align: center;
+                    padding: 25px;
+                }
+
+                .error-number {
+                    font-size: 100px;
+                    font-weight: 900;
+                    line-height: 1;
+                }
+
+                .error-title {
+                    font-size: 17px;
+                    font-weight: bold;
+                    margin-top: 25px;
+                }
+
+                .error-description {
+                    font-size: 13px;
+                    color: #777;
+                    margin-top: 12px;
+                    line-height: 1.8;
+                }
+
+                .error-back {
+                    margin-top: 30px;
+                    padding: 12px 28px;
+                    background: #111;
+                    color: white;
+                    border: none;
+                    border-radius: 4px;
+                    font-weight: bold;
+                    cursor: pointer;
+                }
+            </style>
+        </head>
+
+        <body>
+
+            <div class="error-number">404</div>
+
+            <div class="error-title">
+                ANDROID SERVER IS CURRENTLY UNAVAILABLE
+            </div>
+
+            <div class="error-description">
+                An update will be available soon.
+            </div>
+
+            <button class="error-back" onclick="window.close()">
+                GO BACK
+            </button>
+
+        </body>
+        </html>
+    `);
+
+    newTab.document.close();
+
+    closeDownload();
+}
+
+
+/* CHRONO IOS */
+
+function downloadChronoIOS() {
+    openNewTab(
+        "https://www.mediafire.com/file/hwzemotsfw3e629/CHRONO_IOS_STABLE.ipa/file"
+    );
+
+    closeDownload();
+}
+
+
+/* CHRONO ANDROID */
+
+function downloadChronoAndroid() {
+    openNewTab(
+        "https://www.mediafire.com/file/7uu33kmy5apwvxn/CHRONO_ANDROID_FIX_STABLE.apk/file"
+    );
+
+    closeDownload();
+}
+
+
+/* BACK FROM 404 */
+
+function backHome() {
+    document.getElementById("androidError").classList.remove("active");
+}
+
+
+/* =========================
+   LANGUAGE SWITCH
+========================= */
+
+let currentLanguage = "en";
+
+function toggleLanguage() {
+
+    currentLanguage = currentLanguage === "en" ? "vi" : "en";
+
+    document.documentElement.lang = currentLanguage;
+
+    const translatedElements = document.querySelectorAll("[data-vi][data-en]");
+
+    translatedElements.forEach(element => {
+
+        const translation = element.getAttribute(
+            "data-" + currentLanguage
+        );
+
+        if (translation !== null) {
+            element.textContent = translation;
+        }
+
+    });
+
+    document.getElementById("languageBtn").textContent =
+        currentLanguage === "vi" ? "VI / EN" : "EN / VI";
+}
+
+
+/* ESC KEY TO CLOSE DOWNLOAD SHEET */
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeDownload();
+        backHome();
+    }
+});
+
+</script>
